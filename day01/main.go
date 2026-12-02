@@ -14,7 +14,7 @@ import (
 func main() {
 	day := "1"
 	path, _ := os.Getwd()
-	rawInput, err := os.ReadFile(path + "/inputs/inputFiles/day" + day + ".txt")
+	rawInput, err := os.ReadFile(path + "/input/inputFiles/day" + day + ".txt")
 	if err != nil {
 		fmt.Println(err)
 	}
