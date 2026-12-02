@@ -1,3 +1,4 @@
 .env
 *.env
-./inputs/inputFiles/*
+./input/inputFiles/*
+*.txt
