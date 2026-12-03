@@ -69,9 +69,8 @@ func part1(input string) int {
 func part2(input string) int {
 
 	// Input as chars
-	steps := strings.Split(input, "")
+	steps := strings.Split(strings.TrimSpace(input), "")
 
-	// Steps + distances matrix from part 1
 	baseSteps := []string{"r", "o", "y", "g", "b", "v"}
 	pointsMatrix := map[string]map[string]int{}
 	
@@ -101,14 +100,18 @@ func part2(input string) int {
 	for _, s := range steps {
 		pointCounts[s] += 1
 	}
+	fmt.Println(pointCounts)
 	
 	// Go through the optimal step order and add step x count to the total
 	total := 0
-	for i, step := range orderedSteps {
-		distNext := pointsMatrix[step][orderedSteps[i+1]]
-		fmt.Println(distNext)
-		total += distNext + ((pointCounts[step]) * 6)
-		fmt.Println(total)
+	prev := "r"
+	for _, step := range orderedSteps {
+		if _, ok := pointCounts[step]; !ok {
+			continue
+		}
+		total += (pointsMatrix[prev][step])
+		total += (pointCounts[step] - 1) * 6
+		prev = step
 	}
 	return total
 }
