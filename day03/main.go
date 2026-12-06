@@ -65,3 +65,40 @@ func part1(input string) int {
 	}
 	return squares
 }
+
+func part1(input string) int {
+
+	mapLines := strings.Split(strings.TrimSpace(input),"\n")
+
+	squares := 0
+
+	// Create the forest
+	forest := [][]string{}
+	for _, line := range mapLines {
+		forest = append(forest, strings.Split(line, ""))
+	}
+	
+	// Iterate over the rows of the forest
+	for r, row := range forest[:len(forest)-1] {
+
+		// iterate over the spaces (except last), ignore non-trees
+		for s := range row[:len(row)-1] {
+			if row[s] != "#" {
+				continue
+			}
+			// Establish the x and y offsets
+			xDist := 1
+			yDist := 1
+			
+			// Search rows below, up to the distance our first tree is from the edge of the map
+			for i := r + 1; i < s && i < len[forest]; i ++ {
+				
+				// Search spaces in each row up to the distance our first tree is from the bottom of the map
+				for n := s + 1; n < (len(forest) - r) && n < len(forest[r]); n++ {
+
+				}
+			}
+			
+
+	}
+}

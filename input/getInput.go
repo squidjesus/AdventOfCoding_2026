@@ -10,7 +10,11 @@ import (
 )
 
 func getInput(day int) (string, error) {
+
+	// Create the URL
 	url := fmt.Sprintf("https://adventofcode.com/2026/day/%d/input", day)
+
+	// Creat the request
 	req, _ := http.NewRequest("GET", url, nil)
 	req.AddCookie(&http.Cookie{Name: "session", Value: os.Getenv("AOC_SESSION")})
 	req.Header.Set("User-Agent", "://github.com by squidjesus")
