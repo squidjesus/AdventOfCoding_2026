@@ -93,11 +93,11 @@ func part2(input string) int {
 			
 				// Search rows below, up to the distance our first tree is from the edge of the map
 				yOff := 1
-				for y := r + 1; y <= len(row) - 1; y ++ {
+				for y := r + 1; s - yOff >= 0 && s + yOff <= len(row); y ++ {
 					
 					// Search spaces in each row up to the distance our first tree is from the bottom of the map
 					xOff := 1
-					for x := s + 1; x <= len(row) - 1; x++ {
+					for x := s + 1; r + xOff + yOff >= len(forest); x++ {
 
 						if (forest[y][x] == "#") {
 							fmt.Println("2nd Corner at ", y, x)
@@ -107,9 +107,6 @@ func part2(input string) int {
 							lefCornerX := botCornerX - xOff
 							fmt.Println("3 at: ", botCornerY, botCornerX)
 							fmt.Println("4 at: ", lefCornerY, lefCornerX)
-							if botCornerY < 0 || botCornerX < 0 || lefCornerY < 0 || lefCornerX < 0 {
-								break
-							}
 							if forest[botCornerY][botCornerX] == "#" && forest[lefCornerY][lefCornerX] == "#" {
 								fmt.Println("square found!")
 								squares += 1
