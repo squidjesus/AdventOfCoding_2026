@@ -14,9 +14,12 @@ func main() {
 		fmt.Println(err)
 	}
 
-	answerOne := part1(string(rawInput))
+	squares := part1(string(rawInput))
+	rotatedSquares := part2("\n.#...\n....#\n.....\n#....\n...#.")
 
-	fmt.Println("Squares: ", answerOne)
+	fmt.Println("Un-rotated squares: ", squares)
+	fmt.Println("Rotated squares: ", rotatedSquares)
+	fmt.Println("Total: ", squares + rotatedSquares)
 }
 
 
@@ -66,7 +69,7 @@ func part1(input string) int {
 	return squares
 }
 
-func part1(input string) int {
+func part2(input string) int {
 
 	mapLines := strings.Split(strings.TrimSpace(input),"\n")
 
@@ -79,26 +82,45 @@ func part1(input string) int {
 	}
 	
 	// Iterate over the rows of the forest
-	for r, row := range forest[:len(forest)-1] {
+	for r, row := range forest[:len(forest)-2] {
 
-		// iterate over the spaces (except last), ignore non-trees
+		// Iterate over the spaces (except last), ignore non-trees
 		for s := range row[:len(row)-1] {
-			if row[s] != "#" {
-				continue
-			}
-			// Establish the x and y offsets
-			xDist := 1
-			yDist := 1
-			
-			// Search rows below, up to the distance our first tree is from the edge of the map
-			for i := r + 1; i < s && i < len[forest]; i ++ {
-				
-				// Search spaces in each row up to the distance our first tree is from the bottom of the map
-				for n := s + 1; n < (len(forest) - r) && n < len(forest[r]); n++ {
 
+			// If it's a tree, find all possible top corner trees
+			if row[s] == "#" {
+				fmt.Println("Tree at ", r, s)
+			
+				// Search rows below, up to the distance our first tree is from the edge of the map
+				yOff := 1
+				for y := r + 1; y <= len(row) - 1; y ++ {
+					
+					// Search spaces in each row up to the distance our first tree is from the bottom of the map
+					xOff := 1
+					for x := s + 1; x <= len(row) - 1; x++ {
+
+						if (forest[y][x] == "#") {
+							fmt.Println("2nd Corner at ", y, x)
+							botCornerY := y + xOff 
+							botCornerX := x - yOff
+							lefCornerY := botCornerY - yOff
+							lefCornerX := botCornerX - xOff
+							fmt.Println("3 at: ", botCornerY, botCornerX)
+							fmt.Println("4 at: ", lefCornerY, lefCornerX)
+							if botCornerY < 0 || botCornerX < 0 || lefCornerY < 0 || lefCornerX < 0 {
+								break
+							}
+							if forest[botCornerY][botCornerX] == "#" && forest[lefCornerY][lefCornerX] == "#" {
+								fmt.Println("square found!")
+								squares += 1
+							}
+						}
+						xOff += 1
+					}
+					yOff += 1
 				}
 			}
-			
-
+		}	
 	}
+	return squares
 }

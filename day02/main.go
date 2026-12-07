@@ -21,6 +21,26 @@ func main() {
 	fmt.Println("Part 2: ", part2)
 }
 
+func altPart1(input string) int {
+	steps := strings.Split(input, "")
+
+	track := "roygbv"
+
+	points := strings.Split(track, "")
+	
+	firstStep := 0	
+	
+	total := firstStep
+	for i := range steps[:len(steps)-1] {
+		total += ((i + 1) - i + len(steps)) % len(steps)
+	}
+
+	return total
+	
+}
+
+
+
 
 func part1(input string) int {
 
